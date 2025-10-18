@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hardlink Sync UI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Hardlink Sync</h1>
+    <div class="status">
+      <div>Port: <span id="port">...</span></div>
+      <div>Running: <span id="running">...</span></div>
+      <div>Last start: <span id="last_start">...</span></div>
+      <div>Last end: <span id="last_end">...</span></div>
+      <div>Last rc: <span id="last_rc">...</span></div>
+    </div>
+
+    <section>
+      <h2>Configuration</h2>
+      <form id="cfgForm">
+        <div>
+          <label>Sources (one per line)</label><br/>
+          <textarea id="sources" rows="4" placeholder="/path/src1\n/path/src2"></textarea>
+        </div>
+        <div>
+          <label>Destination</label><br/>
+          <input id="destination" placeholder="/path/dest" />
+        </div>
+        <div>
+          <label>Method</label>
+          <select id="method">
+            <option value="hardlink">hardlink</option>
+            <option value="copy">copy</option>
+          </select>
+        </div>
+        <div>
+          <label><input type="checkbox" id="cross_device" /> Allow cross-device</label>
+        </div>
+        <div>
+          <label>Delay seconds</label>
+          <input type="number" id="delay_seconds" min="0" value="0" />
+        </div>
+        <div>
+          <label>Exclude patterns (comma-separated)</label>
+          <input id="exclude_patterns" placeholder="*.tmp,*.bak" />
+        </div>
+        <div>
+          <label>Schedule interval (minutes)</label>
+          <input type="number" id="schedule_interval_minutes" min="1" value="60" />
+        </div>
+        <div>
+          <label>Log retention (days)</label>
+          <input type="number" id="log_retention_days" min="0" value="7" />
+        </div>
+        <div>
+          <button type="submit">Save</button>
+        </div>
+        <div id="cfgMsg" class="msg"></div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Controls</h2>
+      <button id="runNow">Run now</button>
+    </section>
+
+    <section>
+      <h2>Logs</h2>
+      <pre id="logs" class="logs"></pre>
+    </section>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
