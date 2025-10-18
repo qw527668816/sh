@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  hardlink-sync:
+    container_name: hardlink-sync
+    build:
+      context: .
+    environment:
+      - TZ=${TZ:-UTC}
+      - PORT=${PORT:-auto}
+      - PORT_RANGE=${PORT_RANGE:-8000-8100}
+      - BASIC_AUTH=${BASIC_AUTH:-}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+    env_file:
+      - .env
+    volumes:
+      # Persist container configuration and logs
+      - ${CONFIG_DIR_HOST:-./data/config}:/data/config
+      - ${LOGS_DIR_HOST:-./logs}:/data/logs
+
+      # Example Synology host path mounts (adjust to your shared folder names)
+      # Source and target directories must reside on the same filesystem for hardlinks
+      - ${HOST_SOURCE_DIR:-/volume1/hardlink-sync/source}:/mnt/source:rw
+      - ${HOST_TARGET_DIR:-/volume1/hardlink-sync/target}:/mnt/target:rw
+    # Publish a range to support dynamic/auto port selection
+    ports:
+      - "${PORT_RANGE:-8000-8100}:${PORT_RANGE:-8000-8100}"
+    restart: unless-stopped
