@@ -1,0 +1,12 @@
+# Global ignores for this repo
+
+# Environment files
+.env
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+
+# Tool-specific runtime dirs (kept local to avoid committing generated data)
+tools/hardlink-sync-docker/data/
+tools/hardlink-sync-docker/logs/
